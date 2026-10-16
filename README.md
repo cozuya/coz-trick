@@ -10,6 +10,12 @@ If the worker cannot finish, allow **one bounded rescue**: it identifies concret
 
 This is a practical research experiment, not a promise of discovery. It is deliberately small enough to avoid turning into an open-ended multi-agent research campaign.
 
+## The distinctive step: choosing the problem
+
+Coz's emphasis is on asking the AI to **find an unresolved problem it judges it can plausibly solve**, rather than only asking it to solve a problem chosen for it. Retrieval, proof attempts, formal verification, and the optional rescue support that selection step; they are not claimed as new techniques here.
+
+[TARGET-SELECTION.md](TARGET-SELECTION.md) explains the observable screening process, why the taxicab conjecture was selected, and what a successful attempt does and does not tell us about the model's judgment.
+
 ## Quick start
 
 1. Give a research-capable AI the [scout prompt](prompts/01-scout.md). Ask for one selected target, sources, and a completed worker seed. Keep the scout's conversation available for a possible rescue.
@@ -30,6 +36,7 @@ These are hypotheses worth testing. This repository does not establish how often
 
 ## What this repository contains
 
+- [Problem selection: the central idea](TARGET-SELECTION.md)
 - [Protocol and rationale](PROTOCOL.md)
 - Five copyable [prompt templates](prompts/01-scout.md)
 - [Attempt-record template](templates/attempt-record.md)
