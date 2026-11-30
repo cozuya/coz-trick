@@ -127,3 +127,7 @@ See [EXAMPLES.md](EXAMPLES.md) for documented applications and results. These il
 Coz's Trick was developed by Chris "Coz" Ozols. This documentation was written by AI under his direction and editorial approval.
 
 This repository describes the methodology, its development, and its applications.
+
+## License
+
+Copyright 2026 Chris Ozols. The documentation and prompt templates in this repository are licensed under the [Apache License, Version 2.0](LICENSE).
