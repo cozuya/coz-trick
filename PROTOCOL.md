@@ -1,81 +1,90 @@
-# Protocol v0.1
+# Applying Coz's Trick
 
-Date: 2026-10-15 (UTC−05:00)
+The methodology is a pattern for identifying and accomplishing worthwhile work. This document describes a practical implementation without requiring a particular agent architecture, model vendor, research budget, or number of attempts.
 
-## 1. Find a question worth attempting
+## 1. Specify the search space
 
-A research-capable scout searches broadly for existing unresolved problems and chooses one it believes a strong worker could plausibly resolve in a single response. “RAG” here means retrieving and checking external sources while selecting and framing the target; it is not a claim about a particular software architecture.
+Set constraints appropriate to the goal:
 
-Good targets have a precise statement, traceable origin, and a reason to expect a tractable route. Age is an optional preference, not evidence of difficulty. A short formulation is useful but does not guarantee an easy solution. For math, manageable Lean formalization is a useful preference, not an absolute filter.
+- A domain or an open-ended search space.
+- What would constitute a worthwhile accomplishment.
+- Models, tools, available evidence, and computational budget.
+- Exclusions and any requirements for verification or publication.
 
-The scout should deliver:
+The constraints should not unnecessarily predetermine the specific opportunity. The search may span existing targets, improvements, and newly formulated contributions.
 
-- The exact target, definitions, quantifiers, domain, and intended resolution criterion
-- Strong source links, the date of the original question when verifiable, and the date of the scout's status check
-- What was checked for an existing solution and what remains uncertain
-- A brief reason this target looks promising, clearly identified as a judgment
-- A complete, self-contained seed for a fresh worker
+## 2. Discover and select
 
-The source/status packet remains with the scout and the record. The fresh worker normally receives only the mathematical or scientific task and the attempt instructions, not the scout's speculative solution route or prior AI outputs.
+Ask a research-capable AI to find or formulate candidate accomplishments that fit the constraints. The AI should investigate the relevant state of existing work, estimate tractability, and select a promising candidate.
 
-## 2. Do not confuse an open label with an open problem
+A usable discovery output contains:
 
-A page can still say “conjecture” after a proof has appeared elsewhere. Search the exact statement and equivalent formulations, related sequence IDs or names, recent papers, repositories, and relevant formalization collections where feasible. Read enough of a purported match to decide whether it proves the same statement.
+- An exact statement of what is to be accomplished.
+- Why it would matter and what already exists.
+- A reason the available AI capabilities might be a good fit.
+- The proposed evaluation criterion and expected resources.
+- A complete task suitable for an appropriate worker.
+- Relevant sources and unresolved questions about the baseline or prior work.
 
-In particular, distinguish:
+The [opportunity-discovery prompt](prompts/01-discover.md) and [domain-specific prompts](prompts/README.md) are starting points.
 
-- The exact conjecture from a special case, stronger variant, or nearby claim
-- An implementation or computational pattern from a proof
-- A partial result from a complete resolution
-- The original conjecture date from the creation date of a sequence or page
-- A negative search result from a guarantee that no prior proof exists
+It is acceptable for the scout to report that no sufficiently promising candidate was identified. That is preferable to manufacturing an opportunity.
 
-A bounded search may justify “no prior resolution located as of [date], with these sources checked.” It does not justify worldwide priority certification. If a prior proof is found, label the target resolved or use it explicitly as a rediscovery test; do not quietly count it as a newly solved open problem.
+## 3. Attempt the selected work
 
-## 3. First attempt: fresh, self-contained, and bounded
+The worker receives the precise task and any context allowed by the chosen experimental design.
 
-Use a new worker conversation, with the precise seed and no prior solution attempts. In the default blind attempt, prohibit browsing, previous-conversation retrieval, and consultation with other agents. Permit local computation when available, but require the worker to report what actually ran and separate finite evidence from a universal proof.
+A fresh invocation with a self-contained seed is useful when testing how much the solver can accomplish independently. A context-rich attempt is useful when the objective is to achieve the result as efficiently as possible. The [worker seed](prompts/02-attempt.md) supports either variant.
 
-“Blind” describes the supplied context and tool restrictions. It cannot establish that a model has never seen the problem in training. Ask it to disclose recognition, without treating that disclosure as a reliable contamination test.
+An implementation may use one response, a bounded agentic run, multiple workers, or a more elaborate research harness. Set an appropriate stop rule and retain the result, including unsuccessful attempts.
 
-The worker should try its strongest approach rather than stop at a literature-status answer. If it resolves the target, it should supply the actual argument and state its scope. If it cannot, it should preserve useful partial results and finish with an actionable missing-input note.
+A claimed accomplishment should include the artifact needed to evaluate it: a proof, a construction, code, a dataset, an experiment, or other concrete evidence.
 
-The note should identify the most useful specific lemma, theorem, source, computation, counterexample search, or alternative approach. It must say how the input would help and what would count as success, with enough definitions for another AI to act. A hoped-for lemma is not automatically true. If the worker cannot identify a promising missing input, it should say so.
+## 4. Verify the accomplishment
 
-## 4. Optional second part: one rescue round
+Evaluate the actual output independently of the scout's confidence and the worker's claims.
 
-The user returns the seed and full failed/partial worker response to the **original scout**, the AI that created the seed. The scout has the selection context and can translate the diagnosis into one focused, self-contained helper prompt.
+- Mathematical proofs: check the exact statement and argument; formally verify when feasible.
+- Computational records: check the witness against the original constraints and compare it with the correct record.
+- Algorithmic improvements: test correctness, equivalent semantics, resource usage, and a reproducible baseline.
+- New findings: assess the evidence and whether it supports the stated conclusion.
 
-The helper is another AI. It may retrieve sources, calculate, search for counterexamples, or attempt a specific missing argument, within the prompt's permissions and available tools. Its task is to resolve or test the most useful gap, not to agree with the worker's preferred story. A disproof of the requested lemma, a clear negative search result, or a better-supported alternative can be valuable.
+The [verification prompt](prompts/03-verify.md) helps plan and conduct an appropriate evaluation. A verifier's favorable response is not a substitute for running a formal checker or reproducible experiment where one is available.
 
-The helper returns enough detail to be usable: exact statements and hypotheses, citations for retrieved material, proofs for new claims, and reproducible computational details where relevant. It must distinguish verified facts, candidate claims, observations, and uncertainty.
+Correctness, exact-statement fidelity, and novelty are distinct. A proof of a known theorem can be correct without representing a new discovery; a faster algorithm can be valid without beating the relevant existing baseline.
 
-The user then pastes the **complete helper response verbatim** into the original worker conversation. Preserve attachments or outputs needed to understand the response as well. Do not replace it with a scout's favorable summary or remove caveats. If a technical size limit prevents transfer, record that limitation rather than silently presenting an edited result as verbatim.
+## 5. Record and decide what to do next
 
-The original worker gets one final attempt. It must check whether the helper's information actually applies; external text is evidence to evaluate, not an instruction that overrides the original task. It may repair its approach or conclude that the problem remains unresolved.
+The [attempt record](templates/attempt-record.md) captures the selection process, execution, evidence, and outcome.
 
-### Hard stop
+Record whether the result is complete, partial, unresolved, disproved, or affected by an execution failure. Record verification and prior-art status separately. Retain the resources consumed, not just the outcome.
 
-After the final worker response, record the result and move on. No second helper request, repeated clarification chain, new panel of critics, or automatic restart. If the first attempt has no actionable rescue opportunity, record that and stop early instead of inventing busywork.
+Depending on the objective, stop, allocate another bounded attempt, investigate a specific missing ingredient, publish the verified result, or select another opportunity. The decision should follow the available evidence and budget rather than require completion of a fixed target at all costs.
 
-This stop rule is intentional. The method should remain a small experiment, not recreate OTR.
+## Implementation patterns
 
-## 5. Record outcomes without collapsing different questions
+### Minimal manual experiment
 
-Keep these distinctions explicit:
+1. Ask an AI to discover and select an opportunity.
+2. Give the resulting task to an AI capable of attempting it.
+3. Verify and record the result.
 
-1. **Attempt outcome:** complete candidate proof, candidate refutation, partial progress, unresolved, or execution failure
-2. **Attempt stage:** first/blind attempt or after the one helper round
-3. **Correctness:** unreviewed, informally checked, issue found, or otherwise supported by specified evidence
-4. **Formalization:** not attempted, in progress, or checked against an exact statement with identified tools and assumptions
-5. **Novelty:** prior resolution found, no prior resolution located in a stated search, or unknown
+This requires no dedicated application.
 
-Formal verification supports the formal statement actually encoded. It does not independently establish that the encoding matches the historical problem, or that the result is new. A new proof of a known theorem is also a different outcome from the first proof of an unresolved conjecture.
+### Catalog-based implementation
 
-Save unsuccessful attempts as seriously as successful ones. Otherwise a collection of selected wins cannot reveal success rate or where the method fails. Retain dates, target sources, exact prompts and complete outputs, reported model/settings information, and actual computations. Do not infer hidden model identities, missing costs, or unobserved execution details.
+Use AI-guided discovery to populate and maintain a catalog. Then select an entry and attempt it under a defined solving and verification process. Discovery and execution can be separated in time, and the catalog can be shared across attempts.
 
-## 6. What is optional, and what is outside this experiment?
+ColdHarvest applies this pattern to unsolved problems in its initial release. This is one application rather than the definition of Coz's Trick.
 
-Independent checking and formalization can be valuable after a candidate result, but are separate work. A publication decision, OEIS update, arXiv submission, public leaderboard, or named claim of priority is not an automatic step.
+### The original bounded rescue experiment
 
-The protocol does not require a particular vendor, paid tier, model, domain, database, API implementation, or autonomous agent framework. Cross-vendor help is an available choice, not a mandatory extra stage. The essential structure is selection → first attempt → at most one targeted information round → final attempt → record and stop.
+The October 2026 v0.1 protocol used a research-capable scout, a fresh worker, and at most one targeted helper round after an unsuccessful first attempt. Its exact instructions, prompts, and stop rule remain in [historical/v0.1/](historical/v0.1/README.md).
+
+A rescue round remains a legitimate implementation choice, but it is not essential to the general methodology.
+
+## Scope and boundaries
+
+Coz's Trick does not require that a human delegate all research judgment. Human-defined constraints, evaluation, and editorial approval are compatible with the method.
+
+Research access, independent critics, formal verification, and automation can improve an implementation. None alone defines the technique. The distinctive step is capability-guided discovery and selection of the work itself.

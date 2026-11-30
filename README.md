@@ -1,57 +1,129 @@
-# Coz's trick
+# Coz's Trick
 
-**A bounded way to find promising open problems, give an AI a serious first attempt, and optionally supply one missing ingredient before moving on.**
+**Ask AI to discover something worthwhile that it believes AI is capable of accomplishing, and then have AI attempt to accomplish it.**
 
-Documentation v0.1 · 2026-10-15 (UTC−05:00)
+Documentation v0.2 · Originally documented October 15, 2026
 
-The central idea is simple: ask an AI with research access to find a genuinely unresolved problem that it thinks a strong AI has a plausible chance of resolving in one response. Have that scout turn the problem into a precise, self-contained prompt. Give the prompt to a fresh worker without the surrounding search history. Save what happens, including failures.
+## The idea
 
-If the worker cannot finish, allow **one bounded rescue**: it identifies concrete missing information; the original scout turns that diagnosis into a research or computation prompt for another AI; that helper's complete response goes back to the original worker verbatim for one final attempt. Then stop and record the outcome.
+Most uses of AI begin with a human deciding what should be done. The human identifies a problem, defines a task, or specifies a desired outcome. AI is then asked to perform the work.
 
-This is a practical research experiment, not a promise of discovery. It is deliberately small enough to avoid turning into an open-ended multi-agent research campaign.
+Coz's Trick changes that starting point.
 
-## The distinctive step: choosing the problem
+Instead of deciding what AI should accomplish, give AI the responsibility of discovering worthwhile opportunities based on its assessment of AI's capabilities.
 
-Coz's emphasis is on asking the AI to **find an unresolved problem it judges it can plausibly solve**, rather than only asking it to solve a problem chosen for it. Retrieval, proof attempts, formal verification, and the optional rescue support that selection step; they are not claimed as new techniques here.
+Then attempt the work.
 
-[TARGET-SELECTION.md](TARGET-SELECTION.md) explains the observable screening process, why the taxicab conjecture was selected, and what a successful attempt does and does not tell us about the model's judgment.
+The human can still specify a domain, objective, budget, or other constraints. What changes is who identifies the specific opportunity.
 
-## Quick start
+The underlying hypothesis is that **the frontier of what AI can accomplish extends substantially beyond the frontier of what humans have thought to ask AI to accomplish.**
 
-1. Give a research-capable AI the [scout prompt](prompts/01-scout.md). Ask for one selected target, sources, and a completed worker seed. Keep the scout's conversation available for a possible rescue.
-2. Check the exact target and its reported open status. Prefer problems with a plausible short proof or counterexample and manageable formalization, when relevant.
-3. Put only the completed [worker seed](prompts/02-worker-seed.md) into a fresh worker conversation. The default first attempt has no browsing or other-agent consultation; local calculations are allowed if available.
-4. Save the seed and entire response. If there is a candidate resolution, assess it separately. A confident answer is not yet a verified discovery.
-5. If unresolved, send the original scout the seed and full worker response with the [rescue-prompt creator instructions](prompts/03-create-rescue.md).
-6. Give the resulting [helper prompt](prompts/04-helper.md) to another AI. Return its complete response, unedited, to the original worker using the [final continuation](prompts/05-final-attempt.md).
-7. Stop after that final attempt. Fill out the [attempt record](templates/attempt-record.md), retain the actual files, and move to another target.
+Coz's Trick is a method for exploring that gap.
 
-For precise scope and the stop rule, see [PROTOCOL.md](PROTOCOL.md).
+## Why it can work
 
-## Why try it?
+AI capabilities are unevenly distributed. A model may fail at an apparently straightforward problem while succeeding at something that has eluded human researchers for years.
 
-A model may be capable of resolving some neglected open problems without anyone having supplied the right problem and context. Finding a promising question can be a separate job from solving it. A failed first attempt may also reveal one specific knowledge or computational gap that a separate helper can fill.
+Humans are not necessarily well positioned to predict where these capabilities lie. Human intuitions about difficulty are largely informed by human capabilities, which differ from those of AI.
 
-These are hypotheses worth testing. This repository does not establish how often the method works, whether it outperforms another workflow, or that the workflow itself is new.
+Rather than relying exclusively on those intuitions, AI itself can be used to search for opportunities where its capabilities might produce meaningful results.
 
-## What this repository contains
+This makes target selection an optimization problem in its own right.
 
-- [Problem selection: the central idea](TARGET-SELECTION.md)
-- [Protocol and rationale](PROTOCOL.md)
-- Five copyable [prompt templates](prompts/01-scout.md)
-- [Attempt-record template](templates/attempt-record.md)
-- [Historical example and cautions](EXAMPLES.md)
+Improving the solver is not the only way to improve research outcomes. Improving the selection of work given to an existing solver can unlock capabilities that were already present.
 
-Replace bracketed placeholders before using a prompt. The templates are operational wording for this v0.1 protocol, not transcripts of earlier runs.
+As AI capabilities increase, previously impractical work may become feasible without anyone noticing. Searching for that work is itself a valuable application of AI.
 
-## Scope
+## Applications
 
-The initial applications are mathematical problems. Lean-friendly targets are attractive because a proposed proof can later be checked formally. That preference does not restrict the idea to mathematics forever: a non-mathematical target needs an appropriately precise claim, accessible evidence, and a credible way to evaluate the result.
+Coz's Trick is not limited to solving existing open problems, nor is it limited to mathematics.
 
-The bounded attempt ends when its result is recorded. Separate verification, formalization, literature checking, or publication may follow by choice; none is an automatic continuation or a new rescue loop.
+Potential applications include:
 
-## Authorship and sharing
+- Resolving previously unsolved problems.
+- Breaking existing computational or mathematical records.
+- Improving established algorithms and solutions.
+- Discovering new mathematical generalizations.
+- Identifying overlooked connections between existing results.
+- Discovering novel applications of existing techniques.
+- Identifying previously unrecognized AI capabilities.
 
-This documents the idea and workflow developed by Chris “Coz” Ozols in conversation with AI assistants. Documentation was prepared with AI assistance. No claim of first invention of the workflow is made.
+The target does not need to be an existing conjecture, a known research question, or something a human has previously requested.
 
-The intended initial repository is private. Publication, licensing, and external submissions are separate decisions. No license has been selected in this repository.
+AI can identify an opportunity that nobody has explicitly formulated before. This list is illustrative rather than exhaustive; discovering additional categories of worthwhile work is itself an application of the technique.
+
+## The methodology
+
+The basic process has four stages:
+
+1. **Discover.** Identify opportunities that would represent meaningful accomplishments.
+2. **Select.** Evaluate those opportunities against AI's estimated capabilities, available tools, and computational budget.
+3. **Attempt.** Perform the selected work.
+4. **Verify.** Establish what was actually accomplished and record the result.
+
+Discovery and selection may happen together. They may use external research, existing catalogs, computational experiments, or other information sources.
+
+Different AI models may perform different stages, but this is not a requirement.
+
+Neither a particular prompting strategy nor a particular agent architecture defines Coz's Trick.
+
+The defining characteristic is that AI participates in identifying the opportunity based on what AI might be capable of accomplishing.
+
+## A minimal example
+
+Give a research-capable AI the following task:
+
+> Find something in mathematics that would constitute a meaningful new accomplishment and that you believe a strong AI could achieve today. Research existing work, evaluate candidate opportunities, and select the most promising one. Produce a precise, self-contained task that another AI can attempt.
+
+Give the resulting task to an appropriate AI and evaluate the outcome.
+
+Repeat with other opportunities.
+
+This simple experiment requires no specialized software or multi-agent framework. The [prompt templates](prompts/README.md) provide a more detailed starting point.
+
+## Scaling the technique
+
+The methodology becomes more interesting when applied repeatedly.
+
+Rather than investing all available computation in a single difficult problem, computational resources can be distributed across opportunities selected for their potential tractability and value.
+
+A failed attempt does not necessarily indicate that a stronger model or a more elaborate research harness is needed. Attempting a different target may produce a greater return on the same computational expenditure.
+
+At scale, the objective is not necessarily to solve any particular problem. It is to maximize the amount of meaningful, previously unrealized work accomplished with available AI capabilities.
+
+As models improve, the same process can be applied to increasingly ambitious opportunities.
+
+## ColdHarvest
+
+[ColdHarvest](https://coldharvest.io) is an implementation of Coz's Trick designed to make this methodology accessible and repeatable at scale.
+
+It is designed around infrastructure for target discovery, selection, execution, verification, and publication of results.
+
+Its initial release focuses on resolving unsolved problems. The underlying methodology extends considerably beyond that initial scope.
+
+ColdHarvest is an implementation of Coz's Trick, not a prerequisite for using it.
+
+## Evidence and reproducibility
+
+An AI's assessment of its capabilities is a selection heuristic. The actual accomplishment is the evidence.
+
+Results should be evaluated using verification methods appropriate to the domain. Mathematical proofs can be formally verified using systems such as Lean. Computational improvements can be independently benchmarked. New research findings can be checked against existing literature.
+
+Successful and unsuccessful attempts are both informative when evaluating the effectiveness of target selection.
+
+See [EXAMPLES.md](EXAMPLES.md) for documented applications and results. These illustrate the methodology; they do not yet establish a comparative success rate or the size of the hypothesized capability gap.
+
+## Further reading
+
+- [Target selection](TARGET-SELECTION.md) — The principles behind capability-guided opportunity discovery.
+- [Protocol](PROTOCOL.md) — Practical ways to apply the methodology.
+- [Examples](EXAMPLES.md) — Documented applications and outcomes.
+- [Prompts](prompts/README.md) — Reusable starting points for discovery, execution, and verification.
+- [Original v0.1 protocol](historical/v0.1/README.md) — The original bounded research experiment.
+- [Version history](CHANGELOG.md) — How the documentation has evolved.
+
+## Authorship
+
+Coz's Trick was developed by Chris "Coz" Ozols. This documentation was written by AI under his direction and editorial approval.
+
+This repository describes the methodology, its development, and its applications.
