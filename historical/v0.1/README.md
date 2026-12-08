@@ -54,4 +54,4 @@ The bounded attempt ends when its result is recorded. Separate verification, for
 
 This documents the idea and workflow developed by Chris “Coz” Ozols in conversation with AI assistants. Documentation was prepared with AI assistance. No claim of first invention of the workflow is made.
 
-The intended initial repository is private. Publication, licensing, and external submissions are separate decisions. No license has been selected in this repository.
+This repository is licensed under Apache 2.0; see the top-level [LICENSE](../../LICENSE). The original v0.1 text of this section, which predates that decision, is in commit [009fc86](https://github.com/cozuya/coz-trick/commit/009fc868073ab3ad3daab2f06e6f4f803035ef11).
